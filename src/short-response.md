@@ -15,7 +15,13 @@ In your own words, define what **inheritance** is in object-oriented programming
 
 ## Response 1
 
----
+In object - oriented programming, ** inheritance ** refers to the idea of a ** subclass ** inheriting methods from a ** superclass **.This means that instances of the subclass are able to use and add to methods defined from a superclass.In order to reference a superclass, you would need the `Subclass extends Superclass` syntax, as well the `super` keyword to invoke a superclass constructor.
+The use of inheritance provides benefits:
+- Allows for smoother and cleaner code
+  - Reduces strain on memory by reusing methods
+    - Adheres to the DRY principle(Do't Repeat Yourself)
+
+Without inheritance, it would be much more tedious to refer to several different methods that were previously created in other ** Classes **.It would also mean that not following the DRY principle would result in more unnecessary code, wasting memory.
 
 ## Prompt 2
 
@@ -41,7 +47,7 @@ Explain what happens when `rex.eat()` is invoked. In your answer, describe the r
 
 ## Response 3
 
---- 
+When`rex.eat()` is invoked, the JavaScript searches for the`.eat()` method.Due to ** inheritance ** we know that `rex` will utilize`.eat()`, since it is defined under the class `Puppy`.The ** prototype chain ** for these classes goes from`Puppy`, to`Dog`, to`Animal`.Since`Puppy` uses `extends` syntax, we can also use this to confirm that ** inheritance ** is present, since each class uses this syntax to reference the class before it, in the same order as the prototype chain.So, after JavaScript checks to see if the`.eat()` method is in `Puppy`, it finds out that it is not present.JavaScript then moves to the next class in the prototype chain, `Dog`, where it checks again.After not finding the method in this class, it will move up the prototype chain again to`Animal`.Once it reaches `Animal` and finds that the `.eat()` method is present, so it finds the definition.
 
 ## Prompt 3
 
@@ -60,11 +66,11 @@ class Employee {
 
 class Manager extends Employee {
   constructor(name, salary, department) {
-    // YOUR CODE HERE
+    super(name, salary);
+    this.department = department; 
   }
   getDetails() {
-    // YOUR CODE HERE - should include both the Employee details 
-    // AND the department info
+    return `${super.getDetails} at ${this.department}`
   }
 }
 ```
@@ -72,3 +78,5 @@ class Manager extends Employee {
 Complete the `Manager` class by filling in the `constructor` and `getDetails` methods. Explain why you need to use `super` in each method and what would happen if you didn't use it.
 
 ## Response 3
+
+For the code above, after completing to `constructor` and `getDetails` method, I would need to use`super` in each method in order to comply with ** inheritance ** and being able to access information from the ** superclass ** `Employee` to the ** subclass ** `Manager`.The`super` keyword allows us to draw from the superclass and reference to the subclass, and if we didn't use it, we wouldn't be able to * inherit * any methods, meaning that we would have to resort to using methods in each class specific to their own class, despite them being potentially the copies of each other, ** wasting memory and making messier code **.
